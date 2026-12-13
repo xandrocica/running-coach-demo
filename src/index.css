@@ -1,0 +1,471 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ========================================================
+   THEME TOKENS - TAILWIND V4 & CSS VARIABLES (NIKE ATHLETIC)
+   ======================================================== */
+@theme {
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-subtle: var(--brand-primary-subtle);
+  --color-primary-ring: var(--brand-primary-ring);
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-hover: var(--brand-secondary-hover);
+  --color-secondary-subtle: var(--brand-secondary-subtle);
+  --color-background: var(--bg-app);
+  --color-card: var(--bg-card);
+  --color-card-elevated: var(--bg-card-elevated);
+  --color-surface: var(--bg-surface);
+  --color-border-main: var(--border-color);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-soft: var(--border-soft);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-text-tertiary: var(--text-tertiary);
+}
+
+/* ========================================================
+   1. COLOR SCHEME BASE (LIGHT MODE - WARM CEMENT)
+   ======================================================== */
+:root {
+  /* Layout & Superfici */
+  --bg-app: #F4F4F2;
+  --bg-base: #F4F4F2;
+  --bg-card: #E9E9E7;
+  --bg-card-elevated: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --border-color: rgba(17, 17, 17, 0.12);
+  --border-subtle: rgba(17, 17, 17, 0.08);
+  --border-soft: rgba(17, 17, 17, 0.2);
+  
+  /* Tipografia */
+  --text-main: #111111;
+  --text-primary: #111111;
+  --text-muted: rgba(17, 17, 17, 0.64);
+  --text-secondary: rgba(17, 17, 17, 0.64);
+  --text-tertiary: rgba(17, 17, 17, 0.44);
+  
+  /* Brand Default: Nike Athletic Red */
+  --brand-primary: #E50919;
+  --brand-primary-hover: #C50614;
+  --brand-primary-subtle: rgba(229, 9, 25, 0.12);
+  --brand-primary-ring: rgba(229, 9, 25, 0.25);
+
+  /* Brand Secondary: Volt Frost / Cyan */
+  --brand-secondary: #06B6D4;
+  --brand-secondary-hover: #0891B2;
+  --brand-secondary-subtle: rgba(6, 182, 212, 0.15);
+
+  /* Functional Status Colors */
+  --status-good: #10E892;
+  --status-caution: #FFB84D;
+  --status-danger: #E50919;
+
+  color-scheme: light;
+}
+
+/* ========================================================
+   2. PALETTE OVERRIDES (LIGHT MODE)
+   ======================================================== */
+[data-palette="crimson"] {
+  --brand-primary: #E50919;
+  --brand-primary-hover: #C50614;
+  --brand-primary-subtle: rgba(229, 9, 25, 0.12);
+  --brand-primary-ring: rgba(229, 9, 25, 0.25);
+  --brand-secondary: #06B6D4;
+}
+
+[data-palette="cobalt"] {
+  --brand-primary: #2563EB;
+  --brand-primary-hover: #1D4ED8;
+  --brand-primary-subtle: #DBEAFE;
+  --brand-primary-ring: rgba(37, 99, 235, 0.25);
+  --brand-secondary: #10E892;
+}
+
+[data-palette="sunset"] {
+  --brand-primary: #F97316;
+  --brand-primary-hover: #EA580C;
+  --brand-primary-subtle: #FFEDD5;
+  --brand-primary-ring: rgba(249, 115, 22, 0.25);
+  --brand-secondary: #06B6D4;
+}
+
+/* ========================================================
+   3. COLOR SCHEME (DARK MODE - DEEP INK & ASPHALT)
+   ======================================================== */
+.dark {
+  /* Layout & Superfici Dark (Bolt Athletic OLED Deep) */
+  --bg-app: #0B0D13;
+  --bg-base: #0B0D13;
+  --bg-card: #141824;
+  --bg-card-elevated: #1E2333;
+  --bg-elevated: #1E2333;
+  --bg-surface: #1E2333;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-soft: rgba(255, 255, 255, 0.2);
+
+  /* Tipografia Dark ad Alto Contrasto (WCAG AAA) */
+  --text-main: #F8FAFC;
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+
+  /* Brand Default Dark: Nike Athletic Red */
+  --brand-primary: #F20D1A;
+  --brand-primary-hover: #D70915;
+  --brand-primary-subtle: rgba(242, 13, 26, 0.18);
+  --brand-primary-ring: rgba(242, 13, 26, 0.38);
+
+  /* Brand Secondary Dark */
+  --brand-secondary: #06B6D4;
+  --brand-secondary-hover: #22D3EE;
+  --brand-secondary-subtle: rgba(6, 182, 212, 0.18);
+
+  /* Functional Status Colors */
+  --status-good: #10E892;
+  --status-caution: #FFB84D;
+  --status-danger: #F20D1A;
+
+  color-scheme: dark;
+}
+
+/* ========================================================
+   4. PALETTE OVERRIDES (DARK MODE)
+   ======================================================== */
+.dark[data-palette="crimson"],
+.dark [data-palette="crimson"] {
+  --brand-primary: #F20D1A;
+  --brand-primary-hover: #D70915;
+  --brand-primary-subtle: rgba(242, 13, 26, 0.18);
+  --brand-primary-ring: rgba(242, 13, 26, 0.38);
+  --brand-secondary: #06B6D4;
+}
+
+.dark[data-palette="cobalt"],
+.dark [data-palette="cobalt"] {
+  --brand-primary: #60A5FA;
+  --brand-primary-hover: #3B82F6;
+  --brand-primary-subtle: rgba(96, 165, 250, 0.15);
+  --brand-primary-ring: rgba(96, 165, 250, 0.35);
+  --brand-secondary: #10E892;
+}
+
+.dark[data-palette="sunset"],
+.dark [data-palette="sunset"] {
+  --brand-primary: #FB923C;
+  --brand-primary-hover: #F97316;
+  --brand-primary-subtle: rgba(251, 146, 60, 0.15);
+  --brand-primary-ring: rgba(251, 146, 60, 0.35);
+  --brand-secondary: #06B6D4;
+}
+
+/* ========================================================
+   5. SEMANTIC THEME COMPONENTS (PULSANTI, CARD, INPUT)
+   ======================================================== */
+.btn-primary {
+  background-color: var(--brand-primary);
+  color: #FFFFFF !important;
+  font-weight: 800;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px var(--brand-primary-ring);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+}
+.btn-primary:active {
+  transform: scale(0.97);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-main) !important;
+  border: 1px solid var(--border-color);
+  font-weight: 700;
+  border-radius: 0.875rem;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.btn-secondary:hover {
+  border-color: var(--brand-primary);
+  background-color: var(--bg-card-elevated);
+}
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-subtle {
+  background-color: var(--brand-primary-subtle);
+  color: var(--brand-primary) !important;
+  font-weight: 800;
+  border: 1px solid transparent;
+  border-radius: 0.875rem;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-subtle:hover {
+  filter: brightness(0.95);
+}
+.btn-subtle:active {
+  transform: scale(0.97);
+}
+
+.btn-athletic {
+  background-color: var(--brand-primary);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border-radius: 0.875rem;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.btn-athletic:hover {
+  background-color: var(--brand-primary-hover);
+}
+.btn-athletic:active {
+  transform: scale(0.98);
+}
+
+.btn-outline-primary {
+  background-color: transparent;
+  color: var(--brand-primary) !important;
+  border: 1.5px solid var(--brand-primary);
+  font-weight: 700;
+  border-radius: 1rem;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.btn-outline-primary:hover {
+  background-color: var(--brand-primary-subtle);
+}
+.btn-outline-primary:active {
+  transform: scale(0.98);
+}
+
+/* Compatibilità con token brand dal prototipo Bolt */
+.text-nike {
+  color: var(--brand-primary) !important;
+}
+.bg-nike {
+  background-color: var(--brand-primary) !important;
+}
+.border-nike {
+  border-color: var(--brand-primary) !important;
+}
+.text-brand-secondary {
+  color: var(--brand-secondary) !important;
+}
+.bg-brand-secondary {
+  background-color: var(--brand-secondary) !important;
+}
+.border-brand-secondary {
+  border-color: var(--brand-secondary) !important;
+}
+
+.card-theme {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1.375rem; /* 22px come nel prototipo */
+  color: var(--text-main);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-inner {
+  background-color: var(--bg-card-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  color: var(--text-main);
+}
+
+.font-condensed {
+  font-family: 'Oswald', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.input-theme {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input-theme:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-primary-ring);
+}
+
+
+/* ========================================================
+   5. GLOBAL STYLES & ACCESSIBILITY
+   ======================================================== */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Stili scrollbar adattivi */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ========================================================
+   6. MICRO-ANIMAZIONI & UTILITIES
+   ======================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--brand-primary-ring);
+  }
+  50% {
+    box-shadow: 0 0 0 6px var(--brand-primary-ring);
+  }
+}
+
+.pulse-glow {
+  animation: pulseGlow 2.5s infinite;
+}
+
+/* Skeleton Loading adattivo */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Safe Area Insets per dispositivi mobili con barra home */
+.safe-area-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+/* Animazioni fluide di caricamento per grafici SVG */
+@keyframes chartLineEnter {
+  from {
+    stroke-dashoffset: 1200;
+    opacity: 0.1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-chartLine {
+  stroke-dasharray: 1200;
+  animation: chartLineEnter 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes barRise {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 0.85;
+  }
+}
+
+.animate-barRise {
+  transform-origin: bottom;
+  animation: barRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
