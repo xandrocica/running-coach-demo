@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
-  WORKOUT_CATEGORIES,
-  classifyWorkoutType,
+    classifyWorkoutType,
   resolveShoeForWorkout,
   calculateShoeMileage,
   getMockShoes,
@@ -11,11 +10,8 @@ import {
   calculateShoeMileageFromLogs,
   getAthleteShoes,
   createShoe,
-  updateShoe,
-  deleteShoe,
-  incrementShoeMileage,
-  SHOE_WEAR_THRESHOLD_KM,
-  SHOE_WARNING_THRESHOLD_KM
+      incrementShoeMileage,
+  SHOE_WEAR_THRESHOLD_KM
 } from './shoesService';
 import { supabase } from './supabase';
 

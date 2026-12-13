@@ -2,8 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   interpretFormZone,
   calculateBanisterMetrics,
-  generateFitnessSummary,
-  getMockFitnessTrends
+    getMockFitnessTrends
 } from './fitnessTrends';
 
 describe('Modulo Fitness Trends (CTL, ATL, TSB)', () => {

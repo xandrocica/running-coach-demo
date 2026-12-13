@@ -201,7 +201,7 @@ export function evaluateWeeklyDecision(input, config = DEFAULT_RULE_CONFIG.weekl
  * @param {string} [submission.one_change] - singola variabile modificata
  * @returns {{ valid: boolean, error?: string }}
  */
-export function validateWeeklyDecisionSubmission({ volume_adjustment, motivation_notes, one_change } = {}) {
+export function validateWeeklyDecisionSubmission({ volume_adjustment, motivation_notes, one_change: _oneChange } = {}) {
   const adjStr = String(volume_adjustment || '').trim();
   const isPlus10 = adjStr === '+10%' || adjStr === '+10' || adjStr === '10' || adjStr === 'increase_10' || (parseFloat(adjStr.replace('%', '')) >= 10);
 

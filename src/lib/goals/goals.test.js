@@ -3,8 +3,7 @@ import {
   DEFAULT_PROTOCOL_TEMPLATE_V1,
   equivalentTime,
   classifyPrediction,
-  calculatePredictionErrorPct,
-  feasibilityCheck,
+    feasibilityCheck,
   postRaceRecoveryDays,
   addDays,
   daysDifference,
@@ -88,7 +87,6 @@ describe('Modulo Gare e Obiettivi — Protocollo Generico di Verifica e Analisi'
 
   // Test 4: Gara intermedia a T-4 settimane vs T-2 settimane
   it('Test 4: Gara intermedia a T-4 settimane ammessa, a T-2 settimane non applicabile', () => {
-    const today = '2026-10-07';
     const goal = { id: 'g1', race_date: '2026-11-22', distance_m: 10000 };
 
     const stepDef = DEFAULT_PROTOCOL_TEMPLATE_V1.steps.find(s => s.step_key === 'intermediate_checkpoint');

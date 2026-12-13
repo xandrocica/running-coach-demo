@@ -11,7 +11,6 @@
  * Riferimento: Protocollo Scientifico Athena Coach
  */
 
-import { addDays, getLocalDateStr } from '../dateUtils';
 
 /**
  * Identifica se una seduta è considerata di "qualità/alta intensità"

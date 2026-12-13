@@ -4,8 +4,7 @@ import { getCachedAuthUser } from '../lib/authHelper';
 import {
   calculatePredictionErrorPct,
   classifyPrediction,
-  equivalentTime,
-  DEFAULT_PROTOCOL_TEMPLATE_V1
+    DEFAULT_PROTOCOL_TEMPLATE_V1
 } from '../lib/goals';
 import { saveRaceResult, saveRaceAnalysis } from '../lib/goals/goalsService';
 import { generateRaceWhyAI } from '../lib/ai';
@@ -38,21 +37,21 @@ export default function RaceAnalysisWizard({ goal, onCompleted, onCancel }) {
   const [tempCelsius, setTempCelsius] = useState('14');
   const [avgHr, setAvgHr] = useState('');
   const [maxHr, setMaxHr] = useState('');
-  const [raceNotes, setRaceNotes] = useState('');
+  const raceNotes = '';
 
   // Passo 2: Previsioni da confrontare
-  const [targetTimeS, setTargetTimeS] = useState(goal?.target_time_s || 2865);
-  const [pacerTimeMin, setPacerTimeMin] = useState('47');
-  const [pacerTimeSec, setPacerTimeSec] = useState('45');
-  const [runalyzeTimeMin, setRunalyzeTimeMin] = useState('48');
-  const [runalyzeTimeSec, setRunalyzeTimeSec] = useState('15');
-  const [riegelTimeMin, setRiegelTimeMin] = useState('52');
-  const [riegelTimeSec, setRiegelTimeSec] = useState('30');
-  const [test30TimeMin, setTest30TimeMin] = useState('');
-  const [test30TimeSec, setTest30TimeSec] = useState('');
+  const targetTimeS = goal?.target_time_s || 2865;
+  const pacerTimeMin = '47';
+  const pacerTimeSec = '45';
+  const runalyzeTimeMin = '48';
+  const runalyzeTimeSec = '15';
+  const riegelTimeMin = '52';
+  const riegelTimeSec = '30';
+  const test30TimeMin = '';
+  const test30TimeSec = '';
 
   // Passo 4: Dati pre-gara (14 giorni)
-  const [loadingPreRace, setLoadingPreRace] = useState(false);
+  const [_loadingPreRace, setLoadingPreRace] = useState(false);
   const [preRaceData, setPreRaceData] = useState({
     avgHrv: null,
     hrvTrend: 'n/d',

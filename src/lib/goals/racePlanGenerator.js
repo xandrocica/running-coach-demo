@@ -2,7 +2,6 @@ import { getWeekBounds, getLocalDateStr, addDays } from '../dateUtils';
 import { supabase } from '../supabase';
 import { getCachedAuthUser } from '../authHelper';
 import { saveGoal } from './goalsService';
-import { calculateAerobicEfficiency } from '../sentinels';
 import { adaptPlanForTerrain } from '../utils/terrainAdapter';
 import { enforcePhysiologicalGuardrails } from '../guardrails/planGuardrails';
 import { DEFAULT_QUALITY_ARCHETYPE, buildQualitySessionForArchetype } from '../archetypes/qualityArchetypes';
@@ -83,7 +82,6 @@ export function generateRacePlanPreview({
   // Ripartizione del rimanente: ~40% Base, ~35% Costruzione, ~25% Specifica
   const baseWeeks = Math.max(1, Math.round(remainingWeeks * 0.4));
   const buildWeeks = Math.max(1, Math.round(remainingWeeks * 0.35));
-  const specificWeeks = Math.max(1, remainingWeeks - baseWeeks - buildWeeks);
 
   const weeks = [];
   const allSessions = [];

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getDailyLog, saveDailyLog, saveSessionLog } from '../lib/selfCoaching';
-import { enqueueOfflineItem, flushOfflineQueue, getOfflineQueue } from '../lib/offlineQueue';
+import { getOfflineQueue } from '../lib/offlineQueue';
 import { useDailyFeed } from '../hooks/useDailyFeed';
 import { formatDate } from '../lib/dateUtils';
 import { getShoesList, resolveShoeForWorkout } from '../lib/shoesService';
@@ -9,7 +9,7 @@ export default function DiarioRapido({ onSaved }) {
   const [activeTab, setActiveTab] = useState('morning'); // 'morning' | 'session'
   const [loading, setLoading] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
-  const [offlinePendingCount, setOfflinePendingCount] = useState(0);
+  const [_offlinePendingCount, setOfflinePendingCount] = useState(0);
 
   // Feed unificato del diario
   const {
@@ -37,7 +37,6 @@ export default function DiarioRapido({ onSaved }) {
   const [warmupOk, setWarmupOk] = useState(true);
   const [completed, setCompleted] = useState(true);
   const [fatigueReason, setFatigueReason] = useState(false);
-  const [shoeName, setShoeName] = useState('');
   const [shoesList, setShoesList] = useState([]);
   const [selectedShoeId, setSelectedShoeId] = useState('');
   const [isShoeManuallyChanged, setIsShoeManuallyChanged] = useState(false);
@@ -86,6 +85,7 @@ export default function DiarioRapido({ onSaved }) {
       });
 
     return () => window.removeEventListener('offline-queue-changed', onQueueChanged);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Quando cambia il tipo di sessione o sentinella, aggiorna la scarpa se l'utente non l'ha cambiata a mano

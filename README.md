@@ -1,23 +1,32 @@
-# Adaptive Running Coach — Interactive Demo
+# Adaptive Running Coach — Public Interactive Demo
 
-An interactive, offline-first **Progressive Web App (PWA)** for adaptive running coaching, built with **React 19**, **Vite**, **Tailwind CSS**, and a deterministic rule-based sports science engine.
+> **Public Portfolio Demo:** This repository is a **public, self-contained demo** of a real production running-coaching platform whose **full repository is private**.  
+> It runs **100% client-side** using a date-relative mock dataset (`src/demo/mockData.js`) and a `localStorage`-backed PostgREST-compatible persistence adapter (`src/lib/supabase.js`) — **no API keys, `.env` files, external database, or login required**.
 
-> **Demo Mode:** This public repository is a self-contained portfolio demo. It runs **100% client-side** using a pre-seeded running dataset and a `localStorage`-backed persistence layer — no API keys, external database, or login required.
+An offline-first **Progressive Web App (PWA)** for adaptive endurance coaching, built with **React 19**, **Vite 8**, **Tailwind CSS v4**, and a **deterministic rule-based sports science engine** backed by **336 automated tests**.
 
 ---
 
-## Key Features
+## Screenshots
+
+| Today — Readiness & Daily Session | Training Plan — 7-Day Microcycle | Insights — CTL / ATL / TSB Trends |
+| :---: | :---: | :---: |
+| ![Today Dashboard](docs/screenshots/today.png) | ![Training Plan](docs/screenshots/plan.png) | ![Insights Analytics](docs/screenshots/insights.png) |
+
+---
+
+## What It Does
 
 - **Deterministic Coaching Rule Engine (`src/lib/ruleEngine/`)**
-  - Evaluates daily readiness (`GREEN` / `YELLOW` / `RED`) from subjective check-ins (sleep, fatigue, soreness, pain guardrails) and objective biomarkers (HRV, resting HR, acute/chronic load).
-  - Weekly volume recalibration (`MAINTAIN`, `INCREASE`, `DELOAD`) with injury-prevention caps.
-- **Periodized Training Plan & Goal Projections (`src/lib/goals/`, `src/lib/archetypes/`)**
-  - Riegel-based race predictions, feasibility checks, base-building microcycles, and 3-phase race periodization.
-  - Interactive 7-day microcycle calendar with session rescheduling and compliance tracking.
-- **Sentinel Tests & Fitness Trends (`src/lib/sentinels.js`, `src/lib/fitnessTrends.js`)**
-  - 30-minute threshold calibration and longitudinal aerobic efficiency tracking (cardiac drift / decoupling).
-- **Offline-First Architecture (`src/lib/offlineQueue.js`)**
-  - Responsive mobile-first & desktop sidebar layout with dark/light theme support and local state persistence (`Reset Demo` button included).
+  - Evaluates daily readiness (`green` / `yellow` / `red` / pain overrides) by triangulating 5 physiological & subjective signals (`S1` HRV, `S2` resting HR, `S3` sleep/fatigue/soreness, `S4` session RPE response, `S5` pain guardrails).
+  - Performs weekly volume recalibration (`MAINTAIN`, `INCREASE`, `DELOAD`) with injury-prevention caps and transparent decision reasoning.
+- **Periodized Training Plan & Goal Feasibility (`src/lib/goals/`, `src/lib/archetypes/`, `src/lib/guardrails/`)**
+  - Riegel & threshold-based race predictions, physiological feasibility checks, base-building microcycles (`3+1` progression), and 3-phase race periodization.
+  - Interactive 7-day microcycle calendar with session rescheduling, workout export syntax, and compliance tracking (`src/lib/complianceEngine.js`).
+- **Sentinel Tests & Longitudinal Fitness (`src/lib/sentinels.js`, `src/lib/fitnessTrends.js`)**
+  - 30-minute threshold calibration and aerobic efficiency / cardiac decoupling tracking.
+- **Offline-First & Demo Persistence (`src/lib/offlineQueue.js`, `src/lib/supabase.js`)**
+  - Queues mutations when offline and persists all user edits locally in `localStorage` (with a built-in **Reset Demo** action in Profile/Settings).
 
 ---
 
@@ -25,50 +34,56 @@ An interactive, offline-first **Progressive Web App (PWA)** for adaptive running
 
 - **Frontend:** React 19, React Router 7, Tailwind CSS v4, Lucide Icons
 - **Build & PWA:** Vite 8, `vite-plugin-pwa`, Workbox
-- **Validation & Testing:** Zod, Vitest, Oxlint
+- **Validation & Quality:** Zod v4, Vitest (36 suites / 336 tests), Oxlint (`--deny-warnings`)
 
 ---
 
-## Project Structure
+## Architecture & Project Structure
 
 ```text
 src/
 ├── demo/               # Date-relative mock dataset (activities, logs, plan, goals)
 ├── components/
-│   └── athletic/       # Domain UI views (WorkoutHero, FormChart, TrainingPlanView, etc.)
+│   └── athletic/       # Domain UI views (WorkoutHero, FormChart, TrainingPlanView, BioLabView, etc.)
 ├── context/            # Demo Auth & Theme contexts
-├── hooks/              # Custom hooks (activities, daily feed, auto-sync, AI)
+├── hooks/              # Custom React hooks (useActivities, useDailyFeed, useAutoSync, useAI)
 ├── lib/
 │   ├── ruleEngine/     # Daily & weekly deterministic coaching signals & decisions
-│   ├── goals/          # Race feasibility, predictions, and plan generator
+│   ├── goals/          # Race feasibility, predictions, protocol engine & plan generator
 │   ├── archetypes/     # Workout archetypes & long-run modulators
 │   ├── checkpoints/    # Milestone gate evaluators
 │   ├── guardrails/     # Volume & intensity safety guardrails
 │   └── supabase.js     # LocalStorage PostgREST-compatible demo adapter
-└── pages/              # Route views (Today, WeekReview, Goals, Settings, etc.)
+└── pages/              # Route views (Today, WeekReview, Goals, Settings, DecisionsLog, etc.)
 ```
 
 ---
 
-## Getting Started
+## Running Locally (Mock Data)
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Start the development server
+# 2. Start the development server (opens with pre-seeded demo data)
 npm run dev
 
-# 3. Run the unit test suite
+# 3. Run the unit & integration test suite (36 files, 336 tests)
 npm test
 
-# 4. Lint & build for production
+# 4. Run strict linting (0 warnings / 0 errors) and production build
 npm run lint
 npm run build
 ```
 
 ---
 
-## Note on the Full Production Version
+## Production Architecture (Private Repo)
 
-The production version of this platform integrates Supabase (PostgreSQL + RLS), Strava OAuth 2.0, Intervals.icu wellness sync, Stripe subscriptions, and server-side LLM coaching proxies via Vercel Edge Functions. Those backend/SaaS modules are intentionally omitted here so anyone can inspect and run the core engineering & UI cleanly.
+In the private production repository, the same domain engine and UI connect to:
+- **Supabase** (PostgreSQL + Row-Level Security + Auth)
+- **Strava OAuth 2.0** & **Intervals.icu** background wellness/activity sync
+- **Vercel Edge Functions** for server-side LLM coaching proxies & rate limiting
+- **Stripe** subscriptions & billing portal
+
+Those SaaS/backend integrations and credentials are intentionally excluded from this public demo so the core architecture, domain logic, and UI can be inspected and run locally without setup friction.

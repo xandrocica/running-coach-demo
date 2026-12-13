@@ -1,25 +1,21 @@
 import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { 
   Flag, 
-  Target, 
-  ChevronDown, 
+    ChevronDown, 
   ChevronUp, 
   ChevronLeft, 
   ChevronRight, 
   Plus, 
-  SlidersHorizontal, 
-  ArrowLeft, 
+    ArrowLeft, 
   Calendar, 
-  Clock, 
-  Gauge, 
+    Gauge, 
   X, 
   Edit3, 
   Trash2, 
   CalendarDays, 
   Check, 
   Sparkles,
-  Zap,
-  Layers,
+    Layers,
   Link2,
   Unlink,
   Copy
@@ -226,7 +222,7 @@ export default function TrainingPlanView({ onOpenGoals }) {
     const days = [];
     for (let i = 0; i < 7; i++) {
       const dateStr = addDays(currentBounds.week_start, i);
-      const [y, m, d] = dateStr.split('-').map(Number);
+      const [, , d] = dateStr.split('-').map(Number);
       const daySessions = plannedSessions.filter(s => s.date === dateStr);
       const totalKm = daySessions.reduce((acc, s) => acc + (Number(s.target_km) || 0), 0);
       days.push({

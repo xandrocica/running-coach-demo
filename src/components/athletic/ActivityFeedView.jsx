@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronRight, RefreshCw, Activity } from 'lucide-react';
 import { useActivities } from '../../hooks/useActivities';
-import { formatSpeedToPace, formatDuration } from '../../lib/ai';
+import { formatDuration } from '../../lib/ai';
 
 const dotColors = {
   quality: 'var(--brand-primary)',
@@ -101,7 +101,7 @@ export default function ActivityFeedView({ onOpenRun }) {
         setSyncFeedback(`Sincronizzazione completata (${res.length} corse)`);
         setTimeout(() => setSyncFeedback(''), 3000);
       }
-    } catch (err) {
+    } catch {
       setSyncFeedback('Errore sincronizzazione');
       setTimeout(() => setSyncFeedback(''), 4000);
     }

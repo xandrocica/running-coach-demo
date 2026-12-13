@@ -1,5 +1,4 @@
 import { DEFAULT_PROTOCOL_TEMPLATE_V1 } from './defaultTemplate';
-import { getLocalDateStr } from '../dateUtils';
 
 /**
  * Restituisce i giorni di recupero post-gara in base alla distanza

@@ -3,13 +3,12 @@ import { MapPin, Clock3, Gauge, HeartPulse, Zap, MessageCircle, ChevronDown, Che
 import { getUnifiedActivities } from '../../lib/selfCoaching';
 import { calculateCardiacDrift } from '../../lib/sentinels';
 import { formatSpeedToPace, formatDuration } from '../../lib/ai';
-import { formatPace } from '../../lib/formatters';
 import { formatDate } from '../../lib/dateUtils';
 import { useAI } from '../../hooks/useAI';
 const AI_DISCLAIMER_SHORT = 'Analisi dimostrativa generata localmente a solo scopo informativo.';
 
 export default function RunAnalysisView({ selectedActivity: propActivity, onClearActivity, onBack, backLabel = 'Attività' }) {
-  const [activities, setActivities] = useState([]);
+  const [_activities, setActivities] = useState([]);
   const [currentActivity, setCurrentActivity] = useState(propActivity || null);
   const [loadingList, setLoadingList] = useState(!propActivity);
   const [activeLap, setActiveLap] = useState('02');
@@ -64,7 +63,7 @@ export default function RunAnalysisView({ selectedActivity: propActivity, onClea
     return () => {
       active = false;
     };
-  }, [currentActivity, getCachedActivityFeedback]);
+  }, [currentActivity, getCachedActivityFeedback, clearError]);
 
   const handleRequestAIFeedback = async (forceRegenerate = false) => {
     if (!currentActivity) return;

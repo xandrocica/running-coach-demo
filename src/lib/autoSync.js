@@ -6,7 +6,7 @@
 
 import { supabase } from './supabase';
 import { getCachedAuthUser } from './authHelper';
-import { formatDate, formatDateTime } from './dateUtils';
+import { formatDateTime } from './dateUtils';
 
 export const STORAGE_KEYS = {
   ENABLED: 'athena_autosync_enabled',

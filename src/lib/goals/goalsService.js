@@ -4,15 +4,8 @@ import { getLocalDateStr } from '../dateUtils';
 import {
   DEFAULT_PROTOCOL_TEMPLATE_V1,
   generateGoalSteps,
-  getActiveSteps,
-  derivePhases,
-  deriveWeekKind,
-  feasibilityCheck,
-  classifyPrediction,
-  calculatePredictionErrorPct,
-  equivalentTime,
-  postRaceRecoveryDays
-} from './index';
+    derivePhases
+          } from './index';
 
 /**
  * Recupera l'elenco di tutti gli obiettivi dell'atleta

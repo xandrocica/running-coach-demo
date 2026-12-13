@@ -1,21 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Activity, 
-  Calendar, 
-  HeartPulse, 
+    HeartPulse, 
   TrendingDown, 
   Zap, 
   ArrowLeft, 
   Plus, 
-  CheckCircle2, 
-  HelpCircle, 
+    HelpCircle, 
   ChevronDown, 
   ChevronUp,
   Clock,
   Gauge,
-  Flame,
-  ShieldCheck,
-  AlertTriangle
+    ShieldCheck
 } from 'lucide-react';
 import { supabase, getUserProfile } from '../../lib/supabase';
 import { getTest30Status, getSentinelsHistory, formatPace } from '../../lib/sentinels';
@@ -37,7 +33,7 @@ export default function SentinelTestsView({ onBack }) {
   const [profile, setProfile] = useState(null);
   const [test30, setTest30] = useState(null);
   const [sentinelsHistory, setSentinelsHistory] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
 
   // Accordion per la guida del Test 30'
   const [guideOpen, setGuideOpen] = useState(false);

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { House, CalendarDays, Activity, BarChart3, CircleUserRound, FlaskConical } from 'lucide-react';
 import { getUserProfile, resetDemoDb } from '../lib/supabase';
 import Today from './Today';
@@ -23,7 +23,6 @@ const RunalyzeMetrics = lazy(() => import('../components/RunalyzeMetrics'));
 
 export default function Home({ initialTab = 'today' }) {
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [userProfile, setUserProfile] = useState(null);
 

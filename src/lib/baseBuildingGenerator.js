@@ -6,7 +6,7 @@
 
 import { supabase } from './supabase';
 import { getCachedAuthUser } from './authHelper';
-import { getLocalDateStr, getWeekBounds, addDays, formatDateItalian } from './dateUtils';
+import { getLocalDateStr, getWeekBounds, addDays } from './dateUtils';
 import { getV0Baseline } from './selfCoaching';
 import { adaptPlanForTerrain } from './utils/terrainAdapter';
 import { enforcePhysiologicalGuardrails } from './guardrails/planGuardrails';

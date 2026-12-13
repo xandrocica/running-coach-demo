@@ -15,7 +15,7 @@ export default function WeekReview() {
 
   const [weeklyData, setWeeklyData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [_error, setError] = useState(null);
 
   // Modale per spiegazione scientifica (tetto V0, motivazioni, triangolazione)
   const [showScienceModal, setShowScienceModal] = useState(false);

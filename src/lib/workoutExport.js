@@ -77,7 +77,7 @@ export function parseWorkoutBlocks(session = {}) {
   const basePace = explicitPace || derivedPace || '5:00/km';
 
   // 1. Riconoscimento Ripetute / Frazioni (es. "5x1000m @ 4:20/km (rec. 60s jog)")
-  const intervalRegex = /(\d+)\s*x\s*(\d+(?:\.\d+)?\s*(?:m|km|k)?)(?:\s*@\s*([^,\(\)\+]+))?(?:\s*\((?:rec\.?|recupero)\s*([^\)]+)\))?/i;
+  const intervalRegex = /(\d+)\s*x\s*(\d+(?:\.\d+)?\s*(?:m|km|k)?)(?:\s*@\s*([^,()+]+))?(?:\s*\((?:rec\.?|recupero)\s*([^)]+)\))?/i;
   const intervalMatch = rawDesc.match(intervalRegex);
 
   // 2. Riconoscimento Riscaldamento (es. "2km riscaldamento" o "1.5km risc")

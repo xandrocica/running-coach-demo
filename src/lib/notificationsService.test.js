@@ -40,8 +40,7 @@ import {
   requestNotificationPermission,
   getNotificationPreferences,
   saveNotificationPreferences,
-  sendLocalNotification,
-  sendTestNotification,
+    sendTestNotification,
   checkScheduledRituals,
   DEFAULT_NOTIFICATION_PREFS
 } from './notificationsService';

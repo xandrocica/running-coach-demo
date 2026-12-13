@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { supabase, getCachedAuthUser } from '../lib/supabase';
+import { getCachedAuthUser } from '../lib/supabase';
 import { useIntervalsSync } from '../hooks/useIntervalsSync';
 const EXPORTABLE_TABLES = [
   { key: 'athlete_settings', label: 'Impostazioni Atleta' },
@@ -15,26 +15,18 @@ import {
   getSignalsCalibrationStats,
   getRuleSetsHistory,
   createNewRuleSetVersion,
-  getShoeMileageStats,
-  exportUserData,
+    exportUserData,
   getAthleteProfile,
   updateAthleteProfile,
   getV0Baseline
 } from '../lib/selfCoaching';
-import { 
-  getAthleteShoes, 
-  createShoe, 
-  deleteShoe, 
-  formatShoeRole, 
-  SHOE_WEAR_THRESHOLD_KM 
-} from '../lib/shoesService';
 import { DEFAULT_RULE_CONFIG } from '../lib/ruleEngine';
 import { useAutoSync } from '../hooks/useAutoSync';
 import {
   SYNC_INTERVAL_OPTIONS,
   formatExactSyncTime,
   STORAGE_KEYS,
-  safeSetItem,
+  safeSetItem
 } from '../lib/autoSync';
 import SyncStatusBadge from '../components/SyncStatusBadge';
 import { useTheme, PALETTES } from '../context/ThemeContext';
@@ -42,7 +34,7 @@ import { getLocalDateStr } from '../lib/dateUtils';
 import ShoeMileageManager from '../components/athletic/ShoeMileageManager';
 
 export default function Settings() {
-  const { themeMode, setThemeMode, palette, setPalette, isDark } = useTheme();
+  const { themeMode, setThemeMode, palette, setPalette } = useTheme();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const initialTabParam = searchParams.get('tab') || 'profile';
@@ -50,8 +42,8 @@ export default function Settings() {
 
   useEffect(() => {
     const tabFromUrl = searchParams.get('tab');
-    if (tabFromUrl && tabFromUrl !== activeTab) {
-      setActiveTab(tabFromUrl);
+    if (tabFromUrl) {
+      setActiveTab((prev) => (tabFromUrl !== prev ? tabFromUrl : prev));
     }
   }, [searchParams]);
 
@@ -62,14 +54,14 @@ export default function Settings() {
 
   const {
     loading: syncLoading,
-    error: syncError,
+    error: _syncError,
     result: syncResult,
     saveCredentials,
     disconnect,
     testConnection,
     syncNow,
   } = useIntervalsSync();
-  const [loadedProfile, setLoadedProfile] = useState(null);
+  const [_loadedProfile, setLoadedProfile] = useState(null);
   const [intervalsConnected, setIntervalsConnected] = useState(false);
 
   // Stato sincronizzazione automatica in background
@@ -124,14 +116,7 @@ export default function Settings() {
   const [savingNewRuleVersion, setSavingNewRuleVersion] = useState(false);
   const [showThresholdEditor, setShowThresholdEditor] = useState(false);
 
-  // Stato Scarpe e Export
-  const [shoesStats, setShoesStats] = useState([]);
-  const [athleteShoesList, setAthleteShoesList] = useState([]);
-  const [showAddShoeForm, setShowAddShoeForm] = useState(false);
-  const [newShoeName, setNewShoeName] = useState('');
-  const [newShoeRole, setNewShoeRole] = useState('daily');
-  const [newShoeKm, setNewShoeKm] = useState('0');
-  const [savingShoe, setSavingShoe] = useState(false);
+  // Stato Export
   const [exportingData, setExportingData] = useState(false);
 
   // 1. Carica le impostazioni e profilo all'avvio
@@ -174,12 +159,10 @@ export default function Settings() {
           }
         }
 
-        // Calibrazione Segnali, Versioning Regole & Scarpe
-        const [calib, history, shoes, athleteShoes] = await Promise.all([
+        // Calibrazione Segnali & Versioning Regole
+        const [calib, history] = await Promise.all([
           getSignalsCalibrationStats(),
-          getRuleSetsHistory(),
-          getShoeMileageStats(),
-          getAthleteShoes().catch(() => [])
+          getRuleSetsHistory()
         ]);
 
         if (calib) setCalibrationStats(calib);
@@ -188,8 +171,6 @@ export default function Settings() {
           setCurrentRuleConfig(history[0].config_json);
           setEditingRuleConfig(history[0].config_json);
         }
-        if (shoes) setShoesStats(shoes);
-        if (athleteShoes) setAthleteShoesList(athleteShoes);
       } catch (err) {
         console.error('Eccezione caricamento impostazioni:', err);
       } finally {
@@ -345,39 +326,6 @@ export default function Settings() {
     { id: 'shoes', label: 'Scarpe', icon: '👟' },
     { id: 'export', label: 'Dati & Export', icon: '💾' },
   ];
-
-  const handleAddShoe = async (e) => {
-    e.preventDefault();
-    if (!newShoeName.trim()) return;
-    setSavingShoe(true);
-    try {
-      await createShoe({
-        name: newShoeName.trim(),
-        role: newShoeRole,
-        km_total: Number(newShoeKm) || 0
-      });
-      const updated = await getAthleteShoes();
-      setAthleteShoesList(updated);
-      setNewShoeName('');
-      setNewShoeKm('0');
-      setShowAddShoeForm(false);
-    } catch (err) {
-      alert(`Errore aggiunta scarpa: ${err.message}`);
-    } finally {
-      setSavingShoe(false);
-    }
-  };
-
-  const handleDeleteShoe = async (id) => {
-    if (!window.confirm('Vuoi davvero eliminare questa scarpa?')) return;
-    try {
-      await deleteShoe(id);
-      const updated = await getAthleteShoes();
-      setAthleteShoesList(updated);
-    } catch (err) {
-      alert(`Errore eliminazione: ${err.message}`);
-    }
-  };
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto w-full pb-16">
@@ -1045,19 +993,13 @@ export default function Settings() {
                 </div>
               </div>
 
-              {true ? (
-                <button
-                  type="button"
-                  onClick={() => setShowThresholdEditor(!showThresholdEditor)}
-                  className="btn-secondary px-3 py-1.5 text-xs"
-                >
-                  {showThresholdEditor ? 'Chiudi Editor' : 'Taratura Soglie'}
-                </button>
-              ) : (
-                <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
-                  Sola Lettura (Protocollo Standard)
-                </span>
-              )}
+              <button
+                type="button"
+                onClick={() => setShowThresholdEditor(!showThresholdEditor)}
+                className="btn-secondary px-3 py-1.5 text-xs"
+              >
+                {showThresholdEditor ? 'Chiudi Editor' : 'Taratura Soglie'}
+              </button>
             </div>
 
             {ruleSetsHistory.length > 0 && (
@@ -1174,10 +1116,7 @@ export default function Settings() {
          ======================================================== */}
       {activeTab === 'shoes' && (
         <div className="space-y-6 animate-fadeIn">
-          <ShoeMileageManager onShoeUpdated={async () => {
-            const shoes = await getShoeMileageStats();
-            if (shoes) setShoesStats(shoes);
-          }} />
+          <ShoeMileageManager />
         </div>
       )}
 

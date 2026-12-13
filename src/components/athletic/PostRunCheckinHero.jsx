@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Link2, ChevronDown, ChevronUp, AlertCircle, Heart, Zap, Activity } from 'lucide-react';
+import { Link2, ChevronDown, ChevronUp, Heart, Zap, Activity } from 'lucide-react';
 import { formatPace, formatPlannedSessionTitle } from '../../lib/formatters';
 import { calculateCardiacDrift } from '../../lib/sentinels';
 import { evaluateSessionCompliance } from '../../lib/complianceEngine';

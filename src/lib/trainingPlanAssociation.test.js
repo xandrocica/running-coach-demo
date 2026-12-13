@@ -166,14 +166,11 @@ describe('Training Plan Association & Decoupling', () => {
 
   describe('5. unlinkPlannedSession (Disaccoppiamento)', () => {
     it('imposta planned_id a null nel session_log corrispondente', async () => {
-      const updateMock = vi.fn().mockReturnThis();
-      const eqMock = vi.fn().mockResolvedValue({ error: null });
-
       supabase.from.mockImplementation((table) => {
         if (table === 'session_log') {
           return {
             select: vi.fn().mockReturnThis(),
-            eq: vi.fn().mockImplementation((col, val) => {
+            eq: vi.fn().mockImplementation((col, _val) => {
               if (col === 'planned_id') {
                 return Promise.resolve({
                   data: [{ id: 'log-10', activity_id: 'act-10' }],

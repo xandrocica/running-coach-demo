@@ -46,7 +46,7 @@ export function evaluateMilestoneCheckpoint({
   sentinelsHistory = [],
   sessionLogs = [],
   dailyLogs = [],
-  wellnessHistory = []
+  wellnessHistory: _wellnessHistory = []
 } = {}) {
   const isMarathon = (goal.distance_m || 0) >= 40000;
   const isHalfMarathon = (goal.distance_m || 0) >= 20000 && (goal.distance_m || 0) < 40000;

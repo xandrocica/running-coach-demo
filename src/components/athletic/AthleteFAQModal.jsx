@@ -1,20 +1,15 @@
 import React, { useState, useMemo } from 'react';
 import { 
   X, 
-  HelpCircle, 
-  BookOpen, 
+    BookOpen, 
   ChevronDown, 
   ChevronUp, 
   Search, 
   ShieldCheck, 
   Zap, 
   Activity, 
-  Flame, 
-  HeartPulse, 
-  Calendar, 
-  SlidersHorizontal,
-  Compass,
-  AlertTriangle
+      Calendar, 
+    Compass
 } from 'lucide-react';
 
 /**
@@ -151,7 +146,8 @@ export default function AthleteFAQModal({ onClose }) {
         item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)
       )
     })).filter(cat => cat.items.length > 0);
-  }, [searchQuery, faqCategories]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery]);
 
   return (
     <div className="fixed inset-0 z-50 flex justify-center bg-black/80 backdrop-blur-md overflow-hidden animate-fadeIn">

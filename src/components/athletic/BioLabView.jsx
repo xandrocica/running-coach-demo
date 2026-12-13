@@ -5,8 +5,7 @@ import {
   Sliders, 
   Database, 
   ArrowLeft, 
-  ShieldAlert,
-  Info,
+    Info,
   CheckCircle2
 } from 'lucide-react';
 import SentinelTestsView from './SentinelTestsView';
@@ -48,33 +47,6 @@ export default function BioLabView({ onBack }) {
         <p className="text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
           Caricamento Laboratorio Scientifico...
         </p>
-      </div>
-    );
-  }
-
-  // Verifica rigida dei permessi: se non è superadmin, nega l'accesso
-  if (false) {
-    return (
-      <div className="px-6 py-12 flex flex-col items-center text-center animate-fadeIn">
-        <div 
-          className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4"
-          style={{ background: 'rgba(239, 68, 68, 0.12)', color: 'var(--accent-red)' }}
-        >
-          <ShieldAlert size={28} />
-        </div>
-        <h2 className="text-lg font-bold mb-2 font-condensed tracking-tight" style={{ color: 'var(--text-main)' }}>
-          ACCESSO RISERVATO — SUPERADMIN
-        </h2>
-        <p className="text-xs max-w-xs leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
-          Il Laboratorio Sperimentale (Sentinelle, taratura Rule Engine e telemetria grezza) è una sezione riservata allo sviluppatore e proprietario dell'applicazione.
-        </p>
-        <button
-          onClick={onBack}
-          className="px-5 py-2.5 rounded-xl text-xs font-bold transition active:scale-95 cursor-pointer"
-          style={{ background: 'var(--brand-primary)', color: '#ffffff' }}
-        >
-          Torna alla Dashboard
-        </button>
       </div>
     );
   }

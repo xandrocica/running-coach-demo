@@ -5,8 +5,7 @@ import {
   formatPhaseRulesMode,
   getPhasesList,
   createPhase,
-  updatePhase,
-  deletePhase
+    deletePhase
 } from './phasesService';
 import { supabase } from './supabase';
 

@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   generateBaseBuildingPlan,
-  applyBaseBuildingPlan,
-  VOLUME_PROGRESSION_PROFILES
+  applyBaseBuildingPlan
 } from './baseBuildingGenerator';
 import { supabase } from './supabase';
 

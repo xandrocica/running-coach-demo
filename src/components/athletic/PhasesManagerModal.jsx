@@ -2,16 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { 
   X, 
   Layers, 
-  Calendar, 
-  ShieldCheck, 
+    ShieldCheck, 
   Zap, 
   Plus, 
   Trash2, 
   Edit3, 
-  Check, 
-  AlertCircle,
-  Clock,
-  Sparkles
+    AlertCircle,
+  Clock
 } from 'lucide-react';
 import { 
   getPhasesList, 

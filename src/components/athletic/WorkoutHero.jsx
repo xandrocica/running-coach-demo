@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ChevronRight, ChevronDown, ChevronUp, Check, Activity, Zap, Copy, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { normalizePaceInput } from '../../lib/formatters';
 import { calculateCardiacDrift } from '../../lib/sentinels';
-import { toggleSessionTerrainMode, HILLY_TACTICAL_GUIDE } from '../../lib/utils/terrainAdapter';
+import { toggleSessionTerrainMode } from '../../lib/utils/terrainAdapter';
 import { parseWorkoutBlocks, generateIntervalsWorkoutText } from '../../lib/workoutExport';
 import { evaluateSessionCompliance } from '../../lib/complianceEngine';
 

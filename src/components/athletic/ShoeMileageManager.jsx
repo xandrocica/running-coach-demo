@@ -7,11 +7,8 @@ import {
   RotateCcw, 
   Trash2, 
   Edit3, 
-  Sliders, 
-  Sparkles,
-  Info,
-  ChevronRight,
-  X
+    Sparkles,
+      X
 } from 'lucide-react';
 import { 
   WORKOUT_CATEGORIES, 

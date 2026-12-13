@@ -39,13 +39,12 @@ export function useActivities({ limit = 25 } = {}) {
   const refetch = useCallback(async () => {
     try {
       // Tenta una sincronizzazione attiva con Intervals.icu se disponibile
-      await syncNow().catch((syncErr) => {
-        console.warn('Avviso sincronizzazione automatica durante refetch:', syncErr);
-      });
-    } finally {
-      // Ricarica sempre le attività aggiornate dal database
-      return await loadActivities();
+      await syncNow();
+    } catch (syncErr) {
+      console.warn('Avviso sincronizzazione automatica durante refetch:', syncErr);
     }
+    // Ricarica sempre le attività aggiornate dal database
+    return await loadActivities();
   }, [syncNow, loadActivities]);
 
   return {

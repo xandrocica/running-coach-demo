@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   formatPace,
-  formatSpeedToPace,
-  formatDuration,
+    formatDuration,
   normalizePaceInput,
   parseTimeToSeconds,
   formatPlannedSessionTitle

@@ -6,7 +6,7 @@
  * Riferimento: Protocollo Scientifico Athena Coach
  */
 
-import { QUALITY_ARCHETYPE_KEYS, QUALITY_ARCHETYPES } from './qualityArchetypes';
+import { QUALITY_ARCHETYPE_KEYS } from './qualityArchetypes';
 
 export const COMPATIBILITY_LEVELS = {
   OPTIMAL: 'optimal',
@@ -40,14 +40,13 @@ export function evaluateArchetypeCompatibility({
   archetypeId = QUALITY_ARCHETYPE_KEYS.SUB_THRESHOLD_DENSITY,
   distanceM = 10000,
   daysPerWeek = 4,
-  v0Km = 30,
+  v0Km: _v0Km = 30,
   athleteProfile = {}
 } = {}) {
   const isMarathon = distanceM >= 40000;
   const isHalfMarathon = distanceM >= 20000 && distanceM < 40000;
   const isShortRace = distanceM <= 10000;
   const nDays = Number(daysPerWeek) || 4;
-  const v0 = Number(v0Km) || 30;
   const hasJointIssues = Boolean(athleteProfile.hasJointIssues || athleteProfile.recentPainScore >= 2 || athleteProfile.recentS5Count > 0);
 
   // 1. CASO CRITICO: MARATONA + POLARIZED_HIIT su 3 giorni

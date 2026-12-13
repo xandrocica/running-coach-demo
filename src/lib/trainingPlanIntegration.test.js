@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { getWeekBounds, addDays, getLocalDateStr } from './dateUtils';
+import { getWeekBounds, addDays } from './dateUtils';
 import { 
   PlannedSessionInputSchema, 
   savePlannedSession, 

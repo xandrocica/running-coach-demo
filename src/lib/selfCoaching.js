@@ -1293,7 +1293,7 @@ export async function getV0Baseline(userId) {
     eightWeeksAgo.setDate(eightWeeksAgo.getDate() - 56);
     const eightWeeksAgoStr = getLocalDateStr(eightWeeksAgo);
 
-    const { data: activities, error: actError } = await supabase
+    const { data: activities, error: _actError } = await supabase
       .from('activities')
       .select('*')
       .eq('user_id', uid)

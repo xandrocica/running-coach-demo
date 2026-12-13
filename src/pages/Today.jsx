@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, Plus, Calendar, Flag, History, Sunrise, Link2, Unlink, CheckCircle2, RotateCcw, AlertTriangle } from 'lucide-react';
+import { BookOpen, Flag, History, Sunrise, RotateCcw, AlertTriangle } from 'lucide-react';
 import { supabase, getUserProfile, getCachedAuthUser } from '../lib/supabase';
 import {
   calculateTodayDecision,
@@ -15,15 +15,13 @@ import {
 } from '../lib/selfCoaching';
 import { getLocalDateStr, addDays } from '../lib/dateUtils';
 import { getFitnessTrendsData } from '../lib/fitnessTrends';
-import { getAthleteShoes } from '../lib/shoesService';
 import { 
   reschedulePlannedSession, 
   deletePlannedSession, 
   getPlannedSessionsList, 
   notifyPlannedSessionsChanged 
 } from '../lib/trainingPlanService';
-import { getActiveTargetGoal, getGoalSteps } from '../lib/goals/goalsService';
-import { getActiveSteps } from '../lib/goals';
+import { getActiveTargetGoal } from '../lib/goals/goalsService';
 import {
   detectInactivityGap,
   getLastRunActivityDate,
@@ -53,7 +51,7 @@ export default function Today({ onOpenActivity }) {
   const [decisionData, setDecisionData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showDiario, setShowDiario] = useState(false);
-  const [showAddPlan, setShowAddPlan] = useState(false);
+  const [_showAddPlan, setShowAddPlan] = useState(false);
   const [showWhyModal, setShowWhyModal] = useState(false);
   const [showMorningModal, setShowMorningModal] = useState(false);
   const [showDecisionsLog, setShowDecisionsLog] = useState(false);
@@ -73,7 +71,7 @@ export default function Today({ onOpenActivity }) {
 
   // Sintesi settimanale
   const [weeklyData, setWeeklyData] = useState(null);
-  const [userProfile, setUserProfile] = useState(null);
+  const [_userProfile, setUserProfile] = useState(null);
 
   // Obiettivo target attivo (Countdown Gara)
   const [activeTargetGoal, setActiveTargetGoal] = useState(null);
@@ -647,36 +645,6 @@ export default function Today({ onOpenActivity }) {
           />
         </div>
       </div>
-
-      {/* Banner Soft-Landing Fine Trial (Visibile solo se trial scaduto e non superadmin) */}
-      {false && (
-        <section className="px-6 mt-3">
-          <div 
-            className="p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-xs animate-fadeIn"
-            style={{ 
-              background: 'rgba(245, 158, 11, 0.08)', 
-              borderColor: 'rgba(245, 158, 11, 0.3)' 
-            }}
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="text-xl">⏳</span>
-              <div>
-                <strong style={{ color: 'var(--text-main)' }}>Periodo Pro completato</strong>
-                <p className="text-[11px] text-muted leading-tight mt-0.5">
-                  Il tuo piano è in sola lettura. Passa ad Athena Pro per riattivare l'adattamento automatico giornaliero e il Coach AI.
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={() => navigate('/profile')}
-              className="px-3 py-1.5 rounded-xl text-xs font-bold text-white transition active:scale-95 cursor-pointer shrink-0 shadow-xs"
-              style={{ background: 'var(--brand-primary)' }}
-            >
-              Piani
-            </button>
-          </div>
-        </section>
-      )}
 
       {/* Alert Sicurezza Salute: Red-Flag Fisiologiche (dolore prolungato, RHR persistente, overtraining) */}
       {decisionData?.medical_red_flags?.length > 0 && (

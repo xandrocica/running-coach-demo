@@ -158,6 +158,12 @@ export function useAI() {
     return promise;
   }, [getCachedActivityFeedback]);
 
+  const clearError = useCallback(() => {
+    setError(null);
+    setRequiresAIConsent(false);
+    setRequiresUpgrade(false);
+  }, []);
+
   return {
     getCachedActivityFeedback,
     getActivityFeedback,
@@ -165,10 +171,6 @@ export function useAI() {
     error,
     requiresAIConsent,
     requiresUpgrade,
-    clearError: () => {
-      setError(null);
-      setRequiresAIConsent(false);
-      setRequiresUpgrade(false);
-    },
+    clearError,
   };
 }

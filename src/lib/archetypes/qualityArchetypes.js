@@ -29,7 +29,7 @@ export const QUALITY_ARCHETYPES = {
     jointImpactLevel: 'low',
     defaultWorkFractionKm: 1.0, // es. 1000m o 1500m
     defaultRestSec: 60,
-    intervalsPattern: (reps, workDistKm, paceSec) => 
+    intervalsPattern: (reps, workDistKm, _paceSec) => 
       `${reps}x${workDistKm >= 1 ? `${workDistKm}km` : `${workDistKm * 1000}m`} @ ritmo soglia controllato (rec. 60'' jog/passo)`
   },
 
@@ -49,7 +49,7 @@ export const QUALITY_ARCHETYPES = {
     jointImpactLevel: 'medium',
     defaultWorkFractionKm: 2.0,
     defaultRestSec: 150,
-    intervalsPattern: (reps, workDistKm, paceSec) => 
+    intervalsPattern: (reps, workDistKm, _paceSec) => 
       `${reps}x${workDistKm >= 1 ? `${workDistKm}km` : `${workDistKm * 1000}m`} @ ritmo gara/soglia (rec. 2'30'' attivo)`
   },
 
@@ -69,7 +69,7 @@ export const QUALITY_ARCHETYPES = {
     jointImpactLevel: 'high',
     defaultWorkFractionKm: 0.4, // es. 400m
     defaultRestSec: 90,
-    intervalsPattern: (reps, workDistKm, paceSec) => 
+    intervalsPattern: (reps, workDistKm, _paceSec) => 
       `${reps}x${workDistKm >= 1 ? `${workDistKm}km` : `${Math.round(workDistKm * 1000)}m`} @ VO2max/Z5 (rec. 90'' camminata/jog lento)`
   }
 };

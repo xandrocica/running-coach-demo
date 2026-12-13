@@ -1,17 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   getGoals,
-  getActiveTargetGoal,
-  getIntermediateGoals,
-  saveGoal,
+      saveGoal,
   getGoalSteps,
   updateGoalStepStatus,
   ensureInitialGoalsSeed
 } from '../lib/goals/goalsService';
 import {
   daysDifference,
-  postRaceRecoveryDays,
-  feasibilityCheck,
+    feasibilityCheck,
   evaluateGoalFeasibility,
   DEFAULT_PROTOCOL_TEMPLATE_V1
 } from '../lib/goals';
@@ -25,7 +22,7 @@ export default function Goals() {
   const [targetGoal, setTargetGoal] = useState(null);
   const [intermediateGoals, setIntermediateGoals] = useState([]);
   const [steps, setSteps] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [coachAdvisory, setCoachAdvisory] = useState(null);
   const [activatingPhase, setActivatingPhase] = useState(false);
@@ -45,7 +42,7 @@ export default function Goals() {
     notes: ''
   });
   const [savingGoal, setSavingGoal] = useState(false);
-  const [feasibilityInfo, setFeasibilityInfo] = useState(null);
+  const [_feasibilityInfo, setFeasibilityInfo] = useState(null);
 
   const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
 

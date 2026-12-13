@@ -271,7 +271,7 @@ export async function getShoes() {
   }
 }
 
-function getMockShoes() {
+export function getMockShoes() {
   return [
     { id: 'shoe-1', name: 'Nike Pegasus 40', role: 'daily', km_total: 340, is_active: true },
     { id: 'shoe-2', name: 'Saucony Endorphin Speed 3', role: 'dynamic', km_total: 185, is_active: true },
@@ -375,7 +375,7 @@ export async function getSentinelsHistory(sentinelCode = null) {
  * Dati mock di riferimento per Sentinelle A, B e C
  * Permettono di visualizzare i trend grafici longitudinali realistici con evidenziazione del cambio scarpa
  */
-function getMockSentinels(codeFilter = null) {
+export function getMockSentinels(codeFilter = null) {
   const allMocks = [
     // Sentinella A: Easy / Fondo Lento (Rapporto passo/FC)
     {
@@ -724,7 +724,7 @@ export async function saveTestRecord(testData) {
 /**
  * Mock dei Test 30' di riferimento del protocollo (T1: 08/12 vs T2: 29/12)
  */
-function getMockTests() {
+export function getMockTests() {
   return [
     {
       id: 'test-t1',

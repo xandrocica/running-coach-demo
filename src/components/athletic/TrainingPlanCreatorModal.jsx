@@ -8,18 +8,14 @@ import {
   ArrowLeft, 
   Check, 
   Zap, 
-  Activity, 
-  ShieldCheck, 
-  Clock, 
-  Flame, 
-  TrendingUp,
-  AlertCircle
+    ShieldCheck, 
+        AlertCircle
 } from 'lucide-react';
 import { getUserProfile } from '../../lib/supabase';
 import { getTest30Status } from '../../lib/sentinels';
 import { getV0Baseline, generateBaseBuildingPlan, applyBaseBuildingPlan } from '../../lib/baseBuildingGenerator';
 import { generateRacePlanPreview, applyRacePlan, RACE_DISTANCES, calculateWeeksToRace } from '../../lib/goals/racePlanGenerator';
-import { getLocalDateStr, addDays, getWeekBounds } from '../../lib/dateUtils';
+import { getLocalDateStr } from '../../lib/dateUtils';
 
 /**
  * TrainingPlanCreatorModal - Wizard di Creazione e Personalizzazione del Piano
@@ -32,7 +28,7 @@ export default function TrainingPlanCreatorModal({ onClose, onPlanCreated }) {
   const [selectedPath, setSelectedPath] = useState(null);
 
   // Dati atleta rilevati
-  const [loadingBaseline, setLoadingBaseline] = useState(true);
+  const [_loadingBaseline, setLoadingBaseline] = useState(true);
   const [athleteBaselineV0, setAthleteBaselineV0] = useState(30);
   const [thresholdPace, setThresholdPace] = useState("4'20\"");
   const [thresholdHr, setThresholdHr] = useState(174);

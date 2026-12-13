@@ -1,4 +1,4 @@
-import { supabase, getAuthToken } from './supabase';
+import { supabase } from './supabase';
 import { formatDate } from './dateUtils';
 import { formatSpeedToPace, formatDuration, formatPace } from './formatters';
 

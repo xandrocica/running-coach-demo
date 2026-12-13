@@ -1,8 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   calculateWeeksToRace,
-  generateRacePlanPreview,
-  RACE_DISTANCES
+  generateRacePlanPreview
 } from './racePlanGenerator';
 
 describe('Race Plan Generator (Periodizzazione Deterministica)', () => {

@@ -6,8 +6,7 @@ import {
   Smartphone, 
   MoreVertical, 
   Download, 
-  Sparkles, 
-  CheckCircle2, 
+    CheckCircle2, 
   Bell 
 } from 'lucide-react';
 

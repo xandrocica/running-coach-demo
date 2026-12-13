@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useCallback, use
 
 const ThemeContext = createContext();
 
+// oxlint-disable-next-line react/only-export-components
 export const PALETTES = {
   crimson: {
     id: 'crimson',
@@ -103,6 +104,7 @@ export function ThemeProvider({ children }) {
   );
 }
 
+// oxlint-disable-next-line react/only-export-components
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (!context) {

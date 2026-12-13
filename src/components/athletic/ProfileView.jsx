@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { 
   ChevronRight, HeartPulse, Link2, LogOut, Moon, Sun, 
   TestTube2, Zap, Settings as SettingsIcon, Check, Edit3, X,
-  Target, Flag, BookOpen, HelpCircle, Layers, Bell, Download, Sparkles, ShieldCheck
+  Target, BookOpen, Layers, Bell, Download, Sparkles, ShieldCheck
 } from 'lucide-react';
 import { supabase, getUserProfile, updateUserProfile, resetDemoDb } from '../../lib/supabase';
 import { useTheme } from '../../context/ThemeContext';
@@ -12,42 +12,18 @@ import PhasesManagerModal from './PhasesManagerModal';
 import NotificationsModal from './NotificationsModal';
 import PwaInstallGuideModal from './PwaInstallGuideModal';
 
-export default function ProfileView({ onOpenSentinels, onOpenAdvancedSettings, onOpenGoals, onOpenUpgrade }) {
+export default function ProfileView({ onOpenSentinels, onOpenAdvancedSettings, onOpenGoals, onOpenUpgrade: _onOpenUpgrade }) {
   const { isDark, toggleDarkMode, palette, palettes, setPalette } = useTheme();
   const [profile, setProfile] = useState(null);
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [faqModalOpen, setFaqModalOpen] = useState(false);
   const [phasesModalOpen, setPhasesModalOpen] = useState(false);
   const [notificationsModalOpen, setNotificationsModalOpen] = useState(false);
   const [pwaInstallModalOpen, setPwaInstallModalOpen] = useState(false);
-  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [paymentSuccessBanner, setPaymentSuccessBanner] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [openingPortal, setOpeningPortal] = useState(false);
-
-  const handleOpenPortal = async () => {
-    setOpeningPortal(true);
-    try {
-      const token = await getAuthToken();
-      const res = await fetch('/api/create-portal-session', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        }
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Errore apertura portale');
-      if (data.url) window.location.href = data.url;
-    } catch (err) {
-      console.warn('Errore portale Stripe:', err);
-      if (onOpenUpgrade) onOpenUpgrade();
-    } finally {
-      setOpeningPortal(false);
-    }
-  };
 
   // Form stato per modifica baselli (nessun dato personale hardcoded di fallback)
   const [formValues, setFormValues] = useState({

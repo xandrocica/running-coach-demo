@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { TestTube2, ChevronRight, Sparkles, Calendar, Activity } from 'lucide-react';
+import { TestTube2, ChevronRight, Sparkles, Activity } from 'lucide-react';
 import { getFitnessTrendsData } from '../../lib/fitnessTrends';
 import { getWeeklyData } from '../../lib/selfCoaching';
 import { getLocalDateStr } from '../../lib/dateUtils';
@@ -263,7 +263,6 @@ function TrendChart42({ history = [] }) {
 
   // Elaborazione dei punti reali
   const { fitnessPath, fatiguePath, formPath } = useMemo(() => {
-    const n = history.length || 42;
     const ctlVals = history.map(h => Number(h.ctl || 0));
     const atlVals = history.map(h => Number(h.atl || 0));
     const tsbVals = history.map(h => Number(h.tsb || 0));
